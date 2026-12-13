@@ -28,18 +28,30 @@ export default function EquipmentDetailPage() {
   const equipmentId = params.id as string;
   const { equipment, requestLoan, currentRole, setRole } = useBorrowHubStore();
 
-  const item = equipment.find((eq) => eq.id === equipmentId) || equipment[0];
+  const item = equipment.find((eq) => eq.id === equipmentId);
 
   // Request form state
-  const [studentName, setStudentName] = useState('عمر خالد المنصور');
-  const [studentIdNumber, setStudentIdNumber] = useState('441012891');
+  const [studentName, setStudentName] = useState('طالب تجريبي');
+  const [studentIdNumber, setStudentIdNumber] = useState('DEMO-001');
   const [college, setCollege] = useState('كلية الهندسة');
   const [department, setDepartment] = useState('الهندسة الكهربائية والحاسبات');
   const [projectTitle, setProjectTitle] = useState('مشروع التخرج: تصميم نظام تحكم ذكي بالطاقة');
-  const [supervisorName, setSupervisorName] = useState('د. عبد الله الشمري');
+  const [supervisorName, setSupervisorName] = useState('مشرف تجريبي');
   const [notes, setNotes] = useState('');
-  const [daysCount, setDaysCount] = useState(item.maxLoanDays || 14);
+  const [daysCount, setDaysCount] = useState(item?.maxLoanDays ?? 14);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  if (!item) {
+    return (
+      <section dir="rtl" className="mx-auto max-w-3xl px-4 py-12 text-right">
+        <h1 className="text-xl font-bold text-slate-900">الجهاز غير موجود</h1>
+        <p className="mt-2 text-sm text-slate-600">اختَر جهازًا متاحًا من الكتالوج.</p>
+        <Link href="/catalog" className="mt-4 inline-block font-semibold text-[#00236f] underline">
+          العودة إلى كتالوج الأجهزة
+        </Link>
+      </section>
+    );
+  }
 
   const isAvailable = item.availableQuantity > 0;
 
@@ -55,7 +67,7 @@ export default function EquipmentDetailPage() {
       requestLoan({
         studentId: 'std-101',
         studentNameAr: studentName,
-        studentNameEn: 'Omar Khalid',
+        studentNameEn: 'Demo Student',
         college,
         department,
         equipmentId: item.id,
